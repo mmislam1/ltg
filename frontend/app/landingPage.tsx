@@ -6,7 +6,9 @@ import {
   ArrowRight,
   ChartNoAxesColumnIncreasing,
   ClipboardList,
+  CookingPot,
   Footprints,
+  Plus,
   Salad,
   Scale,
   ShieldCheck,
@@ -42,14 +44,14 @@ const features = [
 
 export default function LandingPage() {
   const user = useAppSelector((state) => state.auth.user);
-  const primaryHref = user ? "/dashboard" : "/auth/signup";
-  const primaryLabel = user ? "Open your dashboard" : "Create your account";
+  const primaryHref = user ? "/add_meal" : "/auth/signup";
+  const primaryLabel = user ? "Add a meal" : "Create your account";
 
   return (
     <div className="min-h-screen overflow-hidden bg-canvas text-ink">
       <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-12">
         <Link
-          href={user ? "/dashboard" : "/"}
+          href="/"
           className="text-lg font-bold tracking-[-0.04em] text-ink sm:text-xl"
           aria-label="Lose To Gain home"
         >
@@ -90,14 +92,22 @@ export default function LandingPage() {
             </p>
             <div className="mt-7 flex flex-col gap-3 min-[420px]:flex-row sm:mt-8">
               <Link href={primaryHref} className="btn btn-primary btn-lg w-full min-[420px]:w-auto">
+                {user && <Plus size={18} aria-hidden="true" />}
                 {primaryLabel} <ArrowRight size={18} aria-hidden="true" />
               </Link>
-              {!user && (
-                <Link href="/auth/signin" className="btn btn-secondary btn-lg w-full min-[420px]:w-auto">
-                  Sign in
-                </Link>
-              )}
+              <Link href="/foodList/Breakfast" className="btn btn-secondary btn-lg w-full min-[420px]:w-auto">
+                Browse food list
+              </Link>
             </div>
+            {user ? (
+              <Link href="/custom_recipe" className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-xl px-2 text-sm font-bold text-brand transition hover:text-brand-hover">
+                <CookingPot size={18} aria-hidden="true" /> Create a recipe <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            ) : (
+              <Link href="/auth/signin" className="mt-4 inline-flex min-h-11 items-center rounded-xl px-2 text-sm font-bold text-brand transition hover:text-brand-hover">
+                Already have an account? Sign in <ArrowRight size={16} className="ml-2" aria-hidden="true" />
+              </Link>
+            )}
             <div className="mt-8 flex flex-wrap gap-x-5 gap-y-3 text-sm font-semibold text-muted sm:mt-10">
               <span className="inline-flex items-center gap-2"><ShieldCheck size={17} className="text-brand" /> Personal daily targets</span>
               <span className="inline-flex items-center gap-2"><Footprints size={17} className="text-brand" /> Meals and activity together</span>

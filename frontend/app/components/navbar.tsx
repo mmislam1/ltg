@@ -14,7 +14,7 @@ const Navbar = () => {
   const isMobile=useDeviceType()
   
   const navLinks = [
-    { name: "Home", href: "/dashboard", disabled:false },
+    { name: "Home", href: "/", disabled:false },
     { name: "Diet chart", href: "/diary", disabled:false },
     { name: "Nutrition", href: "/nutritionDashboard", disabled:false },
     { name: "Progress", href: "/progress", disabled:false },
@@ -23,7 +23,7 @@ const Navbar = () => {
   return (
     <nav className="flex w-full items-center justify-center border-b border-line bg-surface px-4 py-2 sm:px-6 lg:px-8">
       <div className="relative grid w-full max-w-7xl grid-cols-[auto_1fr_auto] items-center">
-        <Link href={user ? "/dashboard" : "/"} className="col-start-1 row-start-1 flex shrink-0 items-center gap-2">
+        <Link href="/" className="col-start-1 row-start-1 flex shrink-0 items-center gap-2">
           <Logo/>
         </Link>
 

@@ -18,14 +18,14 @@ export default function SignInPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => { dispatch(clearAuthError()); }, [dispatch]);
-  useEffect(() => { if (user) router.replace("/dashboard"); }, [router, user]);
+  useEffect(() => { if (user) router.replace("/"); }, [router, user]);
 
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     setFieldErrors({});
     try {
       await dispatch(loginUser({ email: email.trim(), password })).unwrap();
-      router.replace("/dashboard");
+      router.replace("/");
     } catch (reason) {
       const authError = reason as AuthError;
       const fields = authError.fields || {};

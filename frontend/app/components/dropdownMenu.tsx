@@ -100,7 +100,7 @@ export default function DropdownMenu() {
   };
 
   const menuNavigationItems = [
-    { label: "Home", icon: Home, href: "/dashboard" },
+    { label: "Home", icon: Home, href: "/" },
     { label: "Diary", icon: NotebookTabs, href: "/diary" },
     { label: "Add meal", icon: Plus, href: "/add_meal" },
     { label: "Progress", icon: ChartNoAxesColumnIncreasing, href: "/progress" },
