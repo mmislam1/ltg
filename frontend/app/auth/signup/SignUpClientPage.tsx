@@ -27,7 +27,7 @@ export default function SignUpPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   useEffect(() => { dispatch(clearAuthError()); }, [dispatch]);
-  useEffect(() => { if (user) router.replace("/"); }, [router, user]);
+  useEffect(() => { if (user) router.replace("/dashboard"); }, [router, user]);
 
   const update = (field: keyof FormState, value: string) => {
     setForm((current) => ({ ...current, [field]: value }));
@@ -92,7 +92,7 @@ export default function SignUpPage() {
         height_inches: form.height_unit === "ft" ? Number(form.height_inches || 0) : undefined,
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || undefined,
       })).unwrap();
-      router.replace("/");
+      router.replace("/dashboard");
     } catch (reason) {
       const authError = reason as AuthError;
       const fields = authError.fields || {};

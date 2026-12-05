@@ -79,7 +79,7 @@ export default function DropdownMenu() {
   const signOut = async () => {
     setIsOpen(false);
     await dispatch(logoutUser());
-    router.push("/auth/signin");
+    router.push("/");
   };
 
   const exportChart = async () => {
@@ -100,7 +100,7 @@ export default function DropdownMenu() {
   };
 
   const menuNavigationItems = [
-    { label: "Home", icon: Home, href: "/" },
+    { label: "Home", icon: Home, href: "/dashboard" },
     { label: "Diary", icon: NotebookTabs, href: "/diary" },
     { label: "Add meal", icon: Plus, href: "/add_meal" },
     { label: "Progress", icon: ChartNoAxesColumnIncreasing, href: "/progress" },
@@ -108,13 +108,13 @@ export default function DropdownMenu() {
   ];
 
   const items = [
-    { label: "Mark Day as Complete", icon: CheckIcon, href: "/" },
+    { label: "Mark Day as Complete", icon: CheckIcon, href: "/dashboard" },
     { label: "Daily Report", icon: List, href: "/daily-report" },
-    { label: "Multi-Select", icon: PlusCircleIcon, href: "/" },
-    { label: "Copy Current Day", icon: CopyIcon, href: "/" },
-    { label: "Copy Previous Day", icon: File, href: "/" },
-    { label: "Clear All Serving Sizes", icon: MenuIcon, href: "/" },
-    { label: "Delete All Diary Entries", icon: Trash2, href: "/" },
+    { label: "Multi-Select", icon: PlusCircleIcon, href: "/dashboard" },
+    { label: "Copy Current Day", icon: CopyIcon, href: "/dashboard" },
+    { label: "Copy Previous Day", icon: File, href: "/dashboard" },
+    { label: "Clear All Serving Sizes", icon: MenuIcon, href: "/dashboard" },
+    { label: "Delete All Diary Entries", icon: Trash2, href: "/dashboard" },
     { label: "Manage meals", icon: NotebookTabs, href: "/manage_meals" },
   ];
 

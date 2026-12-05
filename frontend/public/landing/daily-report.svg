@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" fill="none">
+  <rect width="1000" height="720" rx="28" fill="#F7FAF8"/>
+  <rect x="1" y="1" width="998" height="718" rx="27" stroke="#DCE7DF" stroke-width="2"/>
+  <rect x="1" y="1" width="998" height="82" rx="27" fill="#FFFFFF"/>
+  <path d="M1 56V82H999V56" fill="#FFFFFF"/>
+  <path d="M1 82H999" stroke="#E2EAE4" stroke-width="2"/>
+  <text x="40" y="52" fill="#183A29" font-family="Arial,sans-serif" font-size="23" font-weight="700">Today</text>
+  <text x="124" y="52" fill="#738078" font-family="Arial,sans-serif" font-size="15">Daily Report</text>
+  <rect x="816" y="24" width="145" height="36" rx="18" fill="#EDF5EF"/>
+  <circle cx="838" cy="42" r="6" fill="#27834D"/>
+  <text x="852" y="47" fill="#27633D" font-family="Arial,sans-serif" font-size="13" font-weight="600">Daily targets</text>
+  <text x="40" y="127" fill="#193A2A" font-family="Arial,sans-serif" font-size="25" font-weight="700">Your day so far</text>
+  <text x="40" y="153" fill="#78847D" font-family="Arial,sans-serif" font-size="14">A quick view of activity and nutrition</text>
+  <rect x="40" y="180" width="390" height="190" rx="20" fill="#FFFFFF" stroke="#E0E9E2" stroke-width="2"/>
+  <text x="65" y="218" fill="#233C2E" font-family="Arial,sans-serif" font-size="17" font-weight="700">Water</text>
+  <text x="65" y="249" fill="#748178" font-family="Arial,sans-serif" font-size="13">5 of 8 glasses</text>
+  <g fill="#4B9B67"><path d="M88 276h26l-3 48H91z"/><path d="M141 276h26l-3 48h-20z"/><path d="M194 276h26l-3 48h-20z"/><path d="M247 276h26l-3 48h-20z"/><path d="M300 276h26l-3 48h-20z"/></g>
+  <g fill="#F0F5F1" stroke="#D5E4D9" stroke-width="2"><path d="M353 276h26l-3 48h-20z"/><path d="M386 276h23l-3 48h-17z"/></g>
+  <rect x="40" y="390" width="390" height="144" rx="20" fill="#FFFFFF" stroke="#E0E9E2" stroke-width="2"/>
+  <circle cx="93" cy="462" r="28" fill="#EDF5EF"/>
+  <path d="M82 469h22m-19-7 6-8 6 8 7-12" stroke="#2C804A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="137" y="450" fill="#78847D" font-family="Arial,sans-serif" font-size="13">Steps today</text>
+  <text x="137" y="481" fill="#203C2B" font-family="Arial,sans-serif" font-size="25" font-weight="700">6,420</text>
+  <rect x="278" y="438" width="115" height="13" rx="6.5" fill="#E8F0EA"/>
+  <rect x="278" y="438" width="78" height="13" rx="6.5" fill="#64A97A"/>
+  <text x="278" y="473" fill="#7C877F" font-family="Arial,sans-serif" font-size="12">64% of goal</text>
+  <rect x="40" y="554" width="390" height="124" rx="20" fill="#FFFFFF" stroke="#E0E9E2" stroke-width="2"/>
+  <circle cx="93" cy="616" r="28" fill="#F1F4EE"/>
+  <path d="M93 597v20l13 8" stroke="#6D825E" stroke-width="3" stroke-linecap="round"/>
+  <text x="137" y="606" fill="#78847D" font-family="Arial,sans-serif" font-size="13">Weight</text>
+  <text x="137" y="636" fill="#203C2B" font-family="Arial,sans-serif" font-size="24" font-weight="700">68.4 kg</text>
+  <text x="278" y="626" fill="#508260" font-family="Arial,sans-serif" font-size="13" font-weight="600">Updated today</text>
+  <rect x="455" y="180" width="505" height="498" rx="20" fill="#FFFFFF" stroke="#E0E9E2" stroke-width="2"/>
+  <text x="484" y="219" fill="#233C2E" font-family="Arial,sans-serif" font-size="17" font-weight="700">Nutrition today</text>
+  <text x="484" y="244" fill="#7B877F" font-family="Arial,sans-serif" font-size="13">Calories consumed vs. your target</text>
+  <circle cx="699" cy="390" r="103" stroke="#EAF0EB" stroke-width="22"/>
+  <circle cx="699" cy="390" r="103" stroke="#2B854C" stroke-width="22" stroke-linecap="round" stroke-dasharray="465 648" transform="rotate(-90 699 390)"/>
+  <text x="699" y="380" text-anchor="middle" fill="#193A2A" font-family="Arial,sans-serif" font-size="32" font-weight="700">1,460</text>
+  <text x="699" y="407" text-anchor="middle" fill="#7B877F" font-family="Arial,sans-serif" font-size="14">of 2,000 kcal</text>
+  <g font-family="Arial,sans-serif" font-size="13" fill="#647168">
+    <circle cx="553" cy="535" r="6" fill="#D49A4A"/><text x="567" y="540">Protein</text>
+    <circle cx="664" cy="535" r="6" fill="#68A4B6"/><text x="678" y="540">Carbs</text>
+    <circle cx="767" cy="535" r="6" fill="#B882A2"/><text x="781" y="540">Fat</text>
+  </g>
+  <g font-family="Arial,sans-serif">
+    <text x="484" y="584" fill="#4F5D53" font-size="13">Protein</text><text x="915" y="584" text-anchor="end" fill="#263C2D" font-size="13" font-weight="700">72 / 110 g</text>
+    <rect x="484" y="596" width="431" height="9" rx="4.5" fill="#F0E9DF"/><rect x="484" y="596" width="284" height="9" rx="4.5" fill="#D49A4A"/>
+    <text x="484" y="633" fill="#4F5D53" font-size="13">Carbohydrates</text><text x="915" y="633" text-anchor="end" fill="#263C2D" font-size="13" font-weight="700">148 / 220 g</text>
+    <rect x="484" y="645" width="431" height="9" rx="4.5" fill="#E4EEF0"/><rect x="484" y="645" width="290" height="9" rx="4.5" fill="#68A4B6"/>
+  </g>
+</svg>

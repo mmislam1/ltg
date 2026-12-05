@@ -231,7 +231,7 @@ export default function FoodList() {
       return;
     }
     if (user.role !== "admin") {
-      router.replace("/");
+      router.replace("/dashboard");
       return;
     }
 

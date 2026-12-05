@@ -13,6 +13,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthPage = pathname.startsWith("/auth/");
 
+  if (pathname === "/") return <>{children}</>;
   if (isAuthPage) return <main className="w-full flex-1">{children}</main>;
 
   return (

@@ -79,7 +79,7 @@ export default function AdminPage() {
   useEffect(() => {
     if (!initialized) return;
     if (!user) router.replace("/auth/signin");
-    else if (user.role !== "admin") router.replace("/");
+    else if (user.role !== "admin") router.replace("/dashboard");
   }, [initialized, router, user]);
 
   const loadDashboard = useCallback(async () => {
