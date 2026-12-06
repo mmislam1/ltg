@@ -103,7 +103,7 @@ export interface FoodsState {
 const initialState: FoodsState = {
   list: [],
   pending: [],
-  loading: false,
+  loading: true,
   pendingLoading: false,
   creating: false,
   creatingRecipe: false,

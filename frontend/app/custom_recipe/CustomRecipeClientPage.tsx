@@ -162,12 +162,12 @@ export default function CustomRecipePage() {
             </div>
             <FoodSelector
               foods={foods}
+              loading={loading}
               selectedItems={selectedItems}
               onToggle={toggleFood}
               onQuantityChange={updateQuantity}
               maxHeight="32rem"
             />
-            {loading && <p className="mt-3 text-center text-sm text-muted">Loading foods…</p>}
           </section>
 
           <section>

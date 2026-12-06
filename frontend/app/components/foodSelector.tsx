@@ -22,6 +22,7 @@ interface FoodSelectorProps {
   className?: string;
   maxHeight?: string;
   showSearch?: boolean;
+  loading?: boolean;
   renderActions?: (food: Food) => ReactNode;
 }
 
@@ -36,6 +37,7 @@ export default function FoodSelector({
   className = "",
   maxHeight,
   showSearch = true,
+  loading = false,
   renderActions,
 }: FoodSelectorProps) {
   const [query, setQuery] = useState("");
@@ -43,6 +45,7 @@ export default function FoodSelector({
   const searchId = useId();
 
   const canSelect = Boolean(onToggle);
+  const waitingForFoods = loading && foods.length === 0;
 
   const selectedById = useMemo(
     () => new Map(
@@ -90,10 +93,33 @@ export default function FoodSelector({
       )}
 
       <div
-        className="no-scr divide-y divide-line overflow-y-auto rounded-xl border border-line bg-surface"
+        aria-busy={waitingForFoods || undefined}
+        className="no-scr flex flex-col gap-2 overflow-y-auto rounded-xl border border-line/70 bg-canvas p-2 sm:p-3"
         style={maxHeight ? { maxHeight } : undefined}
       >
-        {filteredFoods.map((food) => {
+        {waitingForFoods ? (
+          <div className="grid gap-2" role="status">
+            <span className="sr-only">Loading food list</span>
+            {Array.from({ length: 5 }, (_, index) => (
+              <div
+                key={`food-skeleton-${index}`}
+                aria-hidden="true"
+                className="rounded-xl border border-line bg-surface p-3 sm:p-4"
+              >
+                <div className="h-4 w-2/5 animate-pulse rounded bg-line/70 motion-reduce:animate-none" />
+                <div className="mt-3 flex items-center justify-between gap-4">
+                  <div className="h-7 w-36 max-w-[55%] animate-pulse rounded-md bg-canvas motion-reduce:animate-none" />
+                  <div className="h-5 w-20 animate-pulse rounded bg-line/70 motion-reduce:animate-none" />
+                </div>
+                <div className="mt-3 grid grid-cols-3 gap-2 border-t border-line/70 pt-3">
+                  <div className="h-8 animate-pulse rounded bg-canvas motion-reduce:animate-none" />
+                  <div className="h-8 animate-pulse rounded bg-canvas motion-reduce:animate-none" />
+                  <div className="h-8 animate-pulse rounded bg-canvas motion-reduce:animate-none" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : filteredFoods.map((food) => {
           const selected = selectedById.has(food.id);
           const quantity = quantityFor(food);
           const step = quantityStep(food.unit);
@@ -119,7 +145,7 @@ export default function FoodSelector({
           return (
             <article
               key={food.id}
-              className={`px-3 py-3 transition-colors sm:px-4 ${selected ? "bg-brand-soft/60" : "hover:bg-canvas"}`}
+              className={`rounded-xl border px-3 py-3 shadow-sm transition-colors sm:px-4 ${selected ? "border-brand bg-brand-soft/60" : "border-line bg-surface hover:border-brand/50 hover:bg-brand-soft/20"}`}
             >
               <div className={`relative ${canSelect ? "pr-14" : ""}`}>
                 <div className="min-w-0">
@@ -201,7 +227,7 @@ export default function FoodSelector({
           );
         })}
 
-        {filteredFoods.length === 0 && (
+        {!waitingForFoods && filteredFoods.length === 0 && (
           <p className="px-4 py-10 text-center text-sm text-muted">No foods found.</p>
         )}
       </div>

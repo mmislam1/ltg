@@ -148,6 +148,7 @@ export default function MealsPage() {
                             <div className="border-t border-line p-2 md:p-3">
                                 <FoodSelector
                                     foods={meal.list.flatMap((item) => item.foodItem ? [item.foodItem] : [])}
+                                    loading={loading}
                                     selectedItems={meal.list}
                                     onToggle={(food, quantity) => toggleFoodForMeal(meal.id, food, quantity)}
                                     onQuantityChange={(foodId, quantity) => updateQuantity(meal.id, foodId, quantity)}

@@ -744,6 +744,7 @@ export default function FoodList() {
 
       <FoodSelector
         foods={filteredFoods}
+        loading={manageMode ? loadingManagedFoods : loading}
         selectedItems={manageMode ? [] : meal.list}
         onToggle={manageMode ? undefined : toggleFood}
         onQuantityChange={manageMode ? undefined : updateQuantity}
@@ -751,8 +752,6 @@ export default function FoodList() {
         className="px-3 py-4 md:max-w-4xl"
         showSearch={false}
       />
-
-      {loadingManagedFoods && <p className="pb-4 text-sm text-muted">Loading foods...</p>}
 
       {!manageMode && (
         <button
