@@ -12,6 +12,7 @@ import {
 export default function SiteShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isAuthPage = pathname.startsWith("/auth/");
+  const isFoodListPage = pathname.startsWith("/foodList/");
 
   if (pathname === "/") return <>{children}</>;
   if (isAuthPage) return <main className="w-full flex-1">{children}</main>;
@@ -23,7 +24,7 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
           <Navbar />
         </Suspense>
       </header>
-      <main className="mobile-bottom-content w-full max-w-6xl overflow-x-hidden">
+      <main className={`${isFoodListPage ? "food-list-shell" : "mobile-bottom-content"} w-full max-w-6xl overflow-x-hidden`}>
         <Suspense fallback={<PageSuspenseFallback />}>{children}</Suspense>
       </main>
       <Suspense fallback={null}>

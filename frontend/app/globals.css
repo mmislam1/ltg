@@ -244,6 +244,7 @@
 }
 
 :root {
+  --site-shell-header-height: 3.75rem;
   --bottom-nav-height: 4.5rem;
   --bottom-nav-safe-offset: max(env(safe-area-inset-bottom, 0px), 0.375rem);
   --bottom-nav-total-height: calc(var(--bottom-nav-height) + var(--bottom-nav-safe-offset));
@@ -263,11 +264,29 @@
 }
 
 .food-list-bottom-space {
-  padding-bottom: 4.75rem;
+  height: 100%;
+  min-height: 0;
+  padding-bottom: 0;
+}
+
+.food-list-shell {
+  height: calc(100vh - var(--site-shell-header-height) - var(--bottom-nav-total-height));
+  height: calc(100dvh - var(--site-shell-header-height) - var(--bottom-nav-total-height));
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.food-list-selector {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.food-list-done-bar {
+  padding-bottom: 0.5rem;
 }
 
 .food-list-done-button {
-  bottom: calc(var(--bottom-nav-total-height) + 0.75rem);
   width: min(calc(100vw - 2rem), 42rem);
 }
 
@@ -277,11 +296,16 @@
   }
 
   .food-list-bottom-space {
-    padding-bottom: 5.25rem;
+    height: 100%;
   }
 
-  .food-list-done-button {
-    bottom: 1.5rem;
+  .food-list-shell {
+    height: calc(100vh - var(--site-shell-header-height));
+    height: calc(100dvh - var(--site-shell-header-height));
+  }
+
+  .food-list-done-bar {
+    padding-bottom: 1rem;
   }
 }
 

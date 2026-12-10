@@ -149,6 +149,7 @@ export default function MealsPage() {
                                 <FoodSelector
                                     foods={meal.list.flatMap((item) => item.foodItem ? [item.foodItem] : [])}
                                     loading={loading}
+                                    maxHeight="28rem"
                                     selectedItems={meal.list}
                                     onToggle={(food, quantity) => toggleFoodForMeal(meal.id, food, quantity)}
                                     onQuantityChange={(foodId, quantity) => updateQuantity(meal.id, foodId, quantity)}

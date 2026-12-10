@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import FoodSelector from "../../components/foodSelector";
 import {
@@ -201,7 +201,11 @@ export default function FoodList() {
   const savedMeal = useAppSelector((state) =>
     state.activity.current.chart.meals.find((meal) => meal.mealType === mealType),
   );
-  const meal = savedMeal ?? newMeal(mealType);
+  const meal = useMemo(() => savedMeal ?? newMeal(mealType), [mealType, savedMeal]);
+  const mealRef = useRef(meal);
+  useEffect(() => {
+    mealRef.current = meal;
+  }, [meal]);
   const filterButtons = manageMode ? adminFilterButtons : mealFilterButtons;
   const activeFilter = filterButtons.some((button) => button.value === selectedFilter)
     ? selectedFilter
@@ -285,24 +289,26 @@ export default function FoodList() {
     setSelectedFilter(value);
   };
 
-  const toggleFood = (food: Food, quantity: number) => {
-    const selected = meal.list.some((item) => item.foodItem?.id === food.id);
+  const toggleFood = useCallback((food: Food, quantity: number) => {
+    const currentMeal = mealRef.current;
+    const selected = currentMeal.list.some((item) => item.foodItem?.id === food.id);
     dispatch(upsertMeal({
-      ...meal,
+      ...currentMeal,
       list: selected
-        ? meal.list.filter((item) => item.foodItem?.id !== food.id)
-        : [...meal.list, { foodItem: food, quantity }],
+        ? currentMeal.list.filter((item) => item.foodItem?.id !== food.id)
+        : [...currentMeal.list, { foodItem: food, quantity }],
     }));
-  };
+  }, [dispatch]);
 
-  const updateQuantity = (foodId: string, quantity: number) => {
+  const updateQuantity = useCallback((foodId: string, quantity: number) => {
+    const currentMeal = mealRef.current;
     dispatch(upsertMeal({
-      ...meal,
-      list: meal.list.map((item) =>
+      ...currentMeal,
+      list: currentMeal.list.map((item) =>
         item.foodItem?.id === foodId ? { ...item, quantity } : item,
       ),
     }));
-  };
+  }, [dispatch]);
 
   const handleSubmit = async () => {
     if (!mealType || !selectedDate) return;
@@ -696,8 +702,8 @@ export default function FoodList() {
   const loadingManagedFoods = manageMode && (loading || pendingLoading);
 
   return (
-    <div className="food-list-bottom-space flex w-full flex-col items-center">
-      <div className="w-full bg-brand px-4 py-3 text-center">
+    <div className="food-list-bottom-space flex w-full min-h-0 flex-col items-center overflow-hidden">
+      <div className="w-full shrink-0 bg-brand px-4 py-3 text-center">
         <h2 className="text-xl font-bold text-on-brand">
           {manageMode ? "Manage foods" : mealType || "Select foods"}
         </h2>
@@ -720,7 +726,7 @@ export default function FoodList() {
         </div>
       </div>
 
-      <div className="flex w-full rounded-b-lg bg-brand">
+      <div className="flex w-full shrink-0 rounded-b-lg bg-brand">
         {filterButtons.map(({ label, value }) => {
           const active = value !== "create" && activeFilter === value;
 
@@ -745,23 +751,27 @@ export default function FoodList() {
       <FoodSelector
         foods={filteredFoods}
         loading={manageMode ? loadingManagedFoods : loading}
+        fillAvailableHeight
+        resetKey={`${query}:${activeFilter}`}
         selectedItems={manageMode ? [] : meal.list}
         onToggle={manageMode ? undefined : toggleFood}
         onQuantityChange={manageMode ? undefined : updateQuantity}
         renderActions={manageMode ? renderAdminActions : undefined}
-        className="px-3 py-4 md:max-w-4xl"
+        className="food-list-selector px-3 pt-3 pb-2 md:max-w-4xl"
         showSearch={false}
       />
 
       {!manageMode && (
-        <button
-          type="button"
-          onClick={handleSubmit}
-          disabled={saving > 0 || !selectedDate}
-          className="food-list-done-button btn btn-primary fixed left-1/2 z-50 -translate-x-1/2 rounded-full shadow-xl"
-        >
-          {saving > 0 ? "Saving..." : `Done (${meal.list.length})`}
-        </button>
+        <div className="food-list-done-bar flex w-full shrink-0 justify-center border-t border-line/70 bg-surface/95 px-3 pt-2">
+          <button
+            type="button"
+            onClick={handleSubmit}
+            disabled={saving > 0 || !selectedDate}
+            className="food-list-done-button btn btn-primary rounded-full shadow-xl"
+          >
+            {saving > 0 ? "Saving..." : `Done (${meal.list.length})`}
+          </button>
+        </div>
       )}
     </div>
   );

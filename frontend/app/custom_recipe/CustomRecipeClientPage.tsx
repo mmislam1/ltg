@@ -1,7 +1,7 @@
 "use client";
 
 import { ChefHat } from "lucide-react";
-import { FormEvent, useEffect, useMemo, useState } from "react";
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import Back from "../components/back";
@@ -92,20 +92,20 @@ export default function CustomRecipePage() {
     return result;
   }, [ingredients, servings]);
 
-  const toggleFood = (food: Food, quantity: number) => {
+  const toggleFood = useCallback((food: Food, quantity: number) => {
     setSelected((current) => {
       const next = { ...current };
       if (next[food.id]) delete next[food.id];
       else next[food.id] = { food, quantity };
       return next;
     });
-  };
+  }, []);
 
-  const updateQuantity = (foodId: string, quantity: number) => {
+  const updateQuantity = useCallback((foodId: string, quantity: number) => {
     setSelected((current) => current[foodId]
       ? { ...current, [foodId]: { ...current[foodId], quantity } }
       : current);
-  };
+  }, []);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
